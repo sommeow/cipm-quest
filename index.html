@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIPM Quest — 30-Day Exam Campaign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3ecd4; --ink:#2d3a2e; --ink-soft:#6b7355;
+    --panel:rgba(252,248,234,.78); --panel2:rgba(254,251,240,.94);
+    --border:rgba(64,103,79,.28);
+    --violet:#34699d; --rose:#3e7250; --gold:#cf9d2a; --teal:#4f9d96;
+    --sky:#5b9bc0; --green:#5e9c63; --red:#c75d4d;
+    --shadow:0 10px 30px rgba(85,95,55,.15);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    color:var(--ink);
+    font-family:'Nunito',-apple-system,BlinkMacSystemFont,sans-serif;
+    line-height:1.55;padding-bottom:70px;
+    background:
+      radial-gradient(ellipse 45% 25% at 72% 6%, rgba(250,244,222,.75), transparent 70%),
+      radial-gradient(ellipse 55% 32% at 12% 10%, rgba(70,130,170,.5), transparent 70%),
+      radial-gradient(ellipse 40% 22% at 45% 22%, rgba(95,157,150,.4), transparent 70%),
+      radial-gradient(ellipse 55% 35% at 88% 88%, rgba(207,157,42,.45), transparent 70%),
+      radial-gradient(ellipse 45% 30% at 8% 90%, rgba(94,140,90,.4), transparent 70%),
+      linear-gradient(180deg, #b7d3de 0%, #d8e3d3 32%, #f3ecd4 58%, #e9d49b 100%);
+    background-attachment:fixed;
+  }
+  .petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .petals span{position:absolute;left:-12%;opacity:.55;animation:drift linear infinite}
+  .petals span:nth-child(1){top:3%;font-size:2.4rem;animation-duration:95s;animation-delay:-30s}
+  .petals span:nth-child(2){top:11%;font-size:1.6rem;animation-duration:130s;animation-delay:-80s;opacity:.4}
+  .petals span:nth-child(3){top:19%;font-size:2rem;animation-duration:110s;animation-delay:-55s;opacity:.45}
+  .petals span:nth-child(4){left:18%;top:7%;font-size:.8rem;animation:twinkle 4s ease-in-out infinite}
+  .petals span:nth-child(5){left:55%;top:14%;font-size:.7rem;animation:twinkle 5s ease-in-out infinite 1.5s}
+  .petals span:nth-child(6){left:84%;top:5%;font-size:.9rem;animation:twinkle 6s ease-in-out infinite 3s}
+  @keyframes drift{to{transform:translateX(124vw)}}
+  @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.7}}
+  @media (prefers-reduced-motion: reduce){.petals span{animation:none;display:none}}
+  .wrap{max-width:980px;margin:0 auto;padding:20px;position:relative;z-index:1}
+  header{text-align:center;padding:30px 0 8px}
+  header h1{
+    font-family:'Caveat',cursive;font-size:3.2rem;font-weight:700;letter-spacing:1px;
+    background:linear-gradient(100deg,var(--violet),var(--rose) 55%,var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{color:var(--ink-soft);margin-top:2px;font-size:.95rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem}
+  .sub input{font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:700;color:var(--violet);background:rgba(255,255,255,.6);border:1px solid var(--border);border-radius:8px;padding:2px 6px;cursor:pointer}
+  .hud{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 14px}
+  .stat{background:var(--panel);backdrop-filter:blur(4px);border:1px solid var(--border);border-radius:18px;padding:14px;text-align:center;box-shadow:var(--shadow)}
+  .stat .big{font-size:1.5rem;font-weight:800;color:var(--violet)}
+  .stat .lbl{color:var(--ink-soft);font-size:.74rem;text-transform:uppercase;letter-spacing:1.5px;margin-top:2px}
+  .xpbar{background:var(--panel);backdrop-filter:blur(4px);border:1px solid var(--border);border-radius:18px;padding:15px 18px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .xpbar .row{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:7px}
+  .level-name{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.05rem;color:var(--rose)}
+  .bar{background:rgba(62,124,166,.15);border-radius:99px;height:15px;overflow:hidden}
+  .fill{background:linear-gradient(90deg,var(--sky),var(--violet),var(--rose),var(--gold));background-size:300% 100%;height:100%;width:0%;transition:width .6s ease;border-radius:99px;animation:shimmer 6s ease infinite}
+  @keyframes shimmer{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+  .pace{font-size:.85rem;margin-top:9px;color:var(--ink-soft)}
+  .pace b.ok{color:var(--teal)} .pace b.behind{color:var(--red)}
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 22px}
+  nav button{flex:1;min-width:120px;background:var(--panel);border:1px solid var(--border);color:var(--ink-soft);padding:10px;border-radius:99px;cursor:pointer;font-size:.88rem;font-weight:700;font-family:'Nunito',sans-serif;transition:all .25s}
+  nav button.active{background:linear-gradient(100deg,var(--violet),var(--rose));color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(63,157,114,.3)}
+  .week{margin-bottom:30px}
+  .week h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.45rem;color:var(--violet);margin-bottom:2px}
+  .week .wsub{color:var(--ink-soft);font-size:.85rem;margin-bottom:12px}
+  .quest{background:var(--panel);backdrop-filter:blur(4px);border:1px solid var(--border);border-radius:18px;margin-bottom:11px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s}
+  .quest:hover{transform:translateY(-1px)}
+  .quest.done{border-color:rgba(111,191,139,.5);background:rgba(236,247,238,.75)}
+  .quest.boss-card{border:1px solid rgba(207,157,42,.55);background:linear-gradient(135deg,rgba(252,240,200,.88),rgba(238,236,200,.88))}
+  .qhead{display:flex;align-items:center;gap:12px;padding:13px 15px;cursor:pointer}
+  .qcheck{width:28px;height:28px;min-width:28px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;background:rgba(255,255,255,.8);color:#fff}
+  .done .qcheck{background:var(--green);border-color:var(--green)}
+  .qtitle{flex:1}
+  .qtitle .t{font-weight:700;font-size:.95rem}
+  .done .qtitle .t{text-decoration:line-through;color:var(--ink-soft)}
+  .qtitle .d{color:var(--ink-soft);font-size:.78rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.92rem}
+  .xp-chip{background:rgba(207,157,42,.15);border:1px solid rgba(207,157,42,.45);color:#8c6c14;font-size:.76rem;font-weight:700;padding:3px 11px;border-radius:99px;white-space:nowrap}
+  .qbody{display:none;padding:0 18px 18px;border-top:1px dashed var(--border)}
+  .quest.open .qbody{display:block}
+  .qbody h4{color:var(--sky);font-size:.78rem;text-transform:uppercase;letter-spacing:1.5px;margin:15px 0 6px;font-weight:800}
+  .qbody ul{padding-left:20px;font-size:.9rem}
+  .qbody li{margin-bottom:5px}
+  .recall li{color:var(--rose)}
+  .recall li span{color:var(--ink)}
+  .btn{background:linear-gradient(100deg,var(--violet),var(--rose));color:#fff;border:none;padding:10px 22px;border-radius:99px;font-weight:800;cursor:pointer;font-size:.9rem;margin-top:12px;font-family:'Nunito',sans-serif;box-shadow:0 6px 16px rgba(62,124,166,.3)}
+  .btn.gold{background:linear-gradient(100deg,var(--gold),var(--rose));box-shadow:0 6px 16px rgba(217,164,65,.35)}
+  .btn:disabled{opacity:.4;cursor:default}
+  .boss{background:linear-gradient(135deg,rgba(252,240,200,.92),rgba(236,238,205,.92));border:1px solid rgba(207,157,42,.55);border-radius:20px;padding:20px;margin-bottom:24px;box-shadow:var(--shadow)}
+  .boss h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;color:#8c6c14;font-size:1.35rem}
+  .boss .bsub{color:var(--ink-soft);font-size:.85rem;margin-bottom:12px}
+  .qz{margin:14px 0;padding:13px;background:var(--panel2);border-radius:14px;border:1px solid var(--border)}
+  .qz p{font-size:.92rem;font-weight:700;margin-bottom:8px}
+  .qz label{display:block;font-size:.88rem;padding:7px 11px;border-radius:10px;cursor:pointer;border:1px solid transparent;margin-bottom:4px}
+  .qz label:hover{background:rgba(62,124,166,.08)}
+  .qz.graded label.correct{border-color:var(--green);background:rgba(111,191,139,.12)}
+  .qz.graded label.wrong{border-color:var(--red);background:rgba(217,106,106,.1)}
+  .qz input{margin-right:8px;accent-color:var(--violet)}
+  .boss-result{font-size:1rem;font-weight:800;margin-top:10px}
+  .boss-result.pass{color:var(--teal)} .boss-result.fail{color:var(--red)}
+  .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:11px;margin-top:12px}
+  .badge{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:14px;text-align:center;opacity:.38;box-shadow:var(--shadow)}
+  .badge.earned{opacity:1;border-color:rgba(207,157,42,.6);background:linear-gradient(135deg,rgba(252,240,200,.92),rgba(238,240,210,.92))}
+  .badge .ico{font-size:1.7rem}
+  .badge .nm{font-weight:800;font-size:.84rem;margin-top:4px;color:#8c6c14}
+  .badge .ds{color:var(--ink-soft);font-size:.72rem}
+  .codex{background:var(--panel);backdrop-filter:blur(4px);border:1px solid var(--border);border-radius:18px;padding:17px 20px;margin-bottom:15px;box-shadow:var(--shadow)}
+  .codex h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;color:var(--rose);font-size:1.25rem;margin-bottom:8px}
+  .codex p,.codex li{font-size:.9rem}
+  .codex ul,.codex ol{padding-left:20px;margin-top:6px}
+  .codex li{margin-bottom:4px}
+  .codex .chain{font-weight:800;color:var(--violet)}
+  table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:8px}
+  th,td{border:1px solid var(--border);padding:7px 10px;text-align:left}
+  th{background:rgba(62,124,166,.1);color:var(--violet)}
+  .tab{display:none}.tab.active{display:block}
+  .howto{background:var(--panel);backdrop-filter:blur(4px);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+  .howto h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;color:var(--violet);margin:16px 0 6px;font-size:1.25rem}
+  .howto p,.howto li{font-size:.92rem}
+  .howto ul{padding-left:20px}
+  .resetline{text-align:center;margin-top:32px}
+  .resetline button{background:none;border:1px solid var(--border);color:var(--ink-soft);padding:6px 16px;border-radius:99px;cursor:pointer;font-size:.78rem;font-family:'Nunito',sans-serif}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fdf9f0;padding:12px 24px;border-radius:99px;font-weight:700;display:none;z-index:99;box-shadow:0 10px 32px rgba(47,68,86,.35)}
+</style>
+</head>
+<body>
+<div class="petals" aria-hidden="true">
+  <span>☁️</span><span>☁️</span><span>☁️</span><span>✦</span><span>✦</span><span>✦</span>
+</div>
+<div class="wrap">
+  <header>
+    <h1>✦ CIPM Quest ✦</h1>
+    <div class="sub">a 30-day exam campaign · IAPP Privacy Program Management · 🎯 exam day: <input type="date" id="exam-date-input" onchange="setExamDate(this.value)"></div>
+  </header>
+
+  <div class="hud">
+    <div class="stat"><div class="big" id="st-days">—</div><div class="lbl">Days to Exam</div></div>
+    <div class="stat"><div class="big" id="st-quests">0/22</div><div class="lbl">Quests Done</div></div>
+    <div class="stat"><div class="big" id="st-streak">🔥 0</div><div class="lbl">Day Streak</div></div>
+    <div class="stat"><div class="big" id="st-bosses">0/3</div><div class="lbl">Bosses Slain</div></div>
+  </div>
+
+  <div class="xpbar">
+    <div class="row"><span>Level: <span class="level-name" id="lv-name">Privacy Intern</span></span><span id="xp-text">0 / 3025 XP</span></div>
+    <div class="bar"><div class="fill" id="xp-fill"></div></div>
+    <div class="pace" id="pace"></div>
+  </div>
+
+  <nav>
+    <button class="active" data-tab="board">🗺️ Quest Board</button>
+    <button data-tab="bosses">⚔️ Boss Battles</button>
+    <button data-tab="codex">📜 Frameworks Codex</button>
+    <button data-tab="trophies">🏆 Trophies</button>
+    <button data-tab="howto">❓ How to Play</button>
+  </nav>
+
+  <div id="tab-board" class="tab active"></div>
+  <div id="tab-bosses" class="tab"></div>
+
+  <div id="tab-codex" class="tab">
+    <div class="codex">
+      <h3>⭐ THE framework: the Privacy Operational Life Cycle</h3>
+      <p>This is the spine of the CIPM exam and of chapters 4–10. If you remember one thing, remember:</p>
+      <p class="chain" style="margin:8px 0">ASSESS → PROTECT → SUSTAIN → RESPOND</p>
+      <ul>
+        <li><b>Assess</b> (Ch 4): data inventories &amp; data maps, ROPA (GDPR Art 30), gap analysis, PIAs &amp; DPIAs (Art 35), vendor assessments, M&amp;A due diligence.</li>
+        <li><b>Protect</b> (Ch 5–6): Privacy by Design, DPbD&amp;D (Art 25), information security (CIA triad), technical controls, privacy policies, retention &amp; destruction.</li>
+        <li><b>Sustain</b> (Ch 7–8): metrics, monitoring, audits (1st/2nd/3rd party), training &amp; awareness.</li>
+        <li><b>Respond</b> (Ch 9–10): data subject rights &amp; requests, complaints, incident response, breach notification.</li>
+      </ul>
+    </div>
+    <div class="codex">
+      <h3>🏛️ Program governance (Ch 1–3)</h3>
+      <ul>
+        <li><b>Build order:</b> Vision &amp; mission → scope → strategy → framework → team structure → reporting.</li>
+        <li><b>Four classes of privacy:</b> information, bodily, communication, territorial.</li>
+        <li><b>Org models:</b> <b>Centralized</b> (one team decides), <b>Decentralized/Distributed</b> (business units own it), <b>Hybrid</b> (central sets policy, local executes). Know pros/cons of each.</li>
+        <li><b>Accountability:</b> the org must be able to <i>demonstrate</i> compliance, not just claim it (records, evidence, assigned ownership).</li>
+        <li><b>Cross-border transfer tools:</b> adequacy decisions, SCCs (standard contracts between parties), ad hoc contract clauses, BCRs (internal rules for multinationals), approved codes of conduct &amp; certifications, derogations (last resort).</li>
+      </ul>
+    </div>
+    <div class="codex">
+      <h3>🔍 The assessment family (Assess phase — know all five)</h3>
+      <ul>
+        <li><b>PTA</b> (Privacy Threshold Analysis) — quick screen: does this project touch personal data at all? Decides if a deeper assessment is needed.</li>
+        <li><b>PIA</b> — general privacy impact assessment under any framework.</li>
+        <li><b>DPIA</b> (GDPR Art 35) — mandatory when processing is likely high risk. Three classic triggers: (1) systematic automated processing with legal/similar effects, (2) large-scale processing of special categories, (3) systematic monitoring of publicly accessible areas. Must include: description of processing &amp; purpose, necessity/proportionality assessment, risk assessment, mitigation measures. If you decide NOT to do one, document why.</li>
+        <li><b>TIA</b> (Transfer Impact Assessment) — risk analysis for international data transfers.</li>
+        <li><b>LIA</b> (Legitimate Interest Assessment) — balancing test: controller's legitimate interest vs. data subjects' rights.</li>
+      </ul>
+    </div>
+    <div class="codex">
+      <h3>🧭 Privacy by Design — 7 principles (Cavoukian)</h3>
+      <ol>
+        <li>Proactive not reactive; preventative not remedial</li>
+        <li>Privacy as the <b>default</b> setting</li>
+        <li>Privacy <b>embedded</b> into design</li>
+        <li>Full functionality — positive-sum, not zero-sum</li>
+        <li>End-to-end security — full life cycle protection</li>
+        <li>Visibility and transparency</li>
+        <li>Respect for user privacy — keep it user-centric</li>
+      </ol>
+      <p style="margin-top:6px">Mnemonic: <b>P</b>roactive <b>D</b>efault <b>E</b>mbedded <b>F</b>unctional <b>E</b>nd-to-end <b>V</b>isible <b>U</b>ser-centric — “<i>PDE-FEVU</i>” (or make your own).</p>
+    </div>
+    <div class="codex">
+      <h3>📈 Privacy Maturity Model (AICPA/CICA)</h3>
+      <p class="chain">Ad hoc → Repeatable → Defined → Managed → Optimized</p>
+      <p>Mnemonic: “<b>A</b>ll <b>R</b>eal <b>D</b>POs <b>M</b>easure <b>O</b>utcomes.”</p>
+    </div>
+    <div class="codex">
+      <h3>🔢 Magic numbers (free exam points)</h3>
+      <table>
+        <tr><th>Number</th><th>What it is</th></tr>
+        <tr><td><b>72 hours</b></td><td>GDPR Art 33 — notify supervisory authority of a breach (controllers), where feasible</td></tr>
+        <tr><td><b>Without undue delay</b></td><td>GDPR Art 34 — notify data subjects when breach poses <i>high risk</i></td></tr>
+        <tr><td><b>Art 25</b></td><td>Data protection by design &amp; by default</td></tr>
+        <tr><td><b>Art 30</b></td><td>Records of processing activities (ROPA)</td></tr>
+        <tr><td><b>Art 35</b></td><td>DPIA — required when processing is likely high risk</td></tr>
+        <tr><td><b>4% / €20M</b></td><td>GDPR upper-tier fines (greater of); lower tier 2% / €10M</td></tr>
+        <tr><td><b>Under 13</b></td><td>COPPA (US) — parental consent for children's data</td></tr>
+        <tr><td><b>16 (down to 13)</b></td><td>GDPR child consent age for online services; member states may lower to 13</td></tr>
+      </table>
+    </div>
+    <div class="codex">
+      <h3>⚖️ Easily-confused pairs (exam traps)</h3>
+      <table>
+        <tr><th>This</th><th>vs. That</th></tr>
+        <tr><td><b>Privacy policy</b> — internal document directing employees</td><td><b>Privacy notice</b> — external statement to data subjects</td></tr>
+        <tr><td><b>Security incident</b> — any event compromising data/systems</td><td><b>Breach</b> — incident meeting a legal definition that triggers obligations</td></tr>
+        <tr><td><b>Training</b> — builds specific knowledge/skills for a role</td><td><b>Awareness</b> — keeps privacy generally front-of-mind for everyone</td></tr>
+        <tr><td><b>PIA</b> — general privacy impact assessment (any framework)</td><td><b>DPIA</b> — GDPR Art 35 assessment for high-risk processing</td></tr>
+        <tr><td><b>Opt-in</b> — affirmative consent before processing (GDPR default)</td><td><b>Opt-out</b> — processing until the person objects (much of US law)</td></tr>
+        <tr><td><b>First-party audit</b> — internal self-audit</td><td><b>Second-party</b> — you audit a supplier; <b>Third-party</b> — independent external auditor</td></tr>
+        <tr><td><b>Controller</b> — determines purposes &amp; means</td><td><b>Processor</b> — processes on the controller's behalf</td></tr>
+      </table>
+    </div>
+    <div class="codex">
+      <h3>📏 Metrics (Ch 7) — the metric life cycle</h3>
+      <ol>
+        <li>Identify the <b>intended audience</b> (this drives everything — primary, secondary, tertiary audiences)</li>
+        <li>Define <b>reporting resources</b> (where data comes from)</li>
+        <li>Define <b>collection points</b> and owner</li>
+        <li>Collect, analyze, <b>report</b> in terms the audience values (e.g., ROI, risk reduction, maturity)</li>
+      </ol>
+      <ul style="margin-top:8px">
+        <li><b>Metric owner:</b> the person accountable for a metric's accuracy and reporting.</li>
+        <li><b>Metric types to recognize:</b> compliance metrics, trend analysis, ROI, business resiliency metrics, resource utilization, program maturity.</li>
+      </ul>
+    </div>
+    <div class="codex">
+      <h3>📬 Notices, consent &amp; DSR articles (Respond phase)</h3>
+      <ul>
+        <li><b>Notice design patterns:</b> layered notice (short summary + full detail), just-in-time notice (at the moment of collection), privacy dashboard (self-service controls), privacy icons (visual cues).</li>
+        <li><b>Consent ladder:</b> opt-out → opt-in → <b>double opt-in</b> (confirm via second action, e.g., email link).</li>
+      </ul>
+      <table>
+        <tr><th>GDPR right</th><th>Article</th></tr>
+        <tr><td>To be informed / transparency</td><td>Arts 12–14</td></tr>
+        <tr><td>Access</td><td>Art 15</td></tr>
+        <tr><td>Rectification</td><td>Art 16</td></tr>
+        <tr><td>Erasure ("right to be forgotten")</td><td>Art 17</td></tr>
+        <tr><td>Restrict processing</td><td>Art 18</td></tr>
+        <tr><td>Data portability</td><td>Art 20</td></tr>
+        <tr><td>Object to processing</td><td>Art 21</td></tr>
+      </table>
+    </div>
+    <div class="codex">
+      <h3>🧰 Protect toolbox (Ch 5 tech vocabulary)</h3>
+      <ul>
+        <li><b>PETs</b> (privacy-enhancing technologies): anonymization, pseudonymization, aggregation, differential privacy.</li>
+        <li><b>Encryption:</b> symmetric (one shared key) vs asymmetric (public/private pair, PKI); hash functions (one-way).</li>
+        <li><b>Access control:</b> least privilege, role-based access control (RBAC), authentication vs authorization.</li>
+        <li><b>Monitoring/defense:</b> DLP (data loss prevention), IDS (detects) vs IPS (prevents), STRIDE threat modeling.</li>
+        <li><b>Data life cycle:</b> first-party vs third-party collection; <b>repurposing</b> data = new consent/lawful basis check.</li>
+      </ul>
+    </div>
+    <div class="codex">
+      <h3>🚨 Incident response phases (Ch 10)</h3>
+      <p class="chain">Discover → Contain → Investigate/Assess → Notify (regulators, individuals, partners) → Remediate → Review &amp; improve</p>
+      <ul>
+        <li>Legal counsel typically directs investigation to preserve <b>privilege</b>.</li>
+        <li>IR plan integrates with the <b>business continuity plan</b>.</li>
+        <li>After-action: “benefit from the breach” — update training, controls, and the plan itself.</li>
+        <li><b>Tabletop exercise</b> — rehearse the IR plan with a simulated scenario before a real one hits.</li>
+        <li><b>Incident Impact Assessment (IIA)</b> — gauges severity/harm to decide notification obligations.</li>
+      </ul>
+    </div>
+    <div class="codex">
+      <h3>🌐 Reference frameworks to recognize by name</h3>
+      <ul>
+        <li><b>FIPs / OECD Guidelines</b> — collection limitation, data quality, purpose specification, use limitation, security safeguards, openness, individual participation, accountability.</li>
+        <li><b>GAPP</b> (AICPA Generally Accepted Privacy Principles) — 10 principles; basis of the maturity model.</li>
+        <li><b>NIST Privacy Framework</b> — Identify, Govern, Control, Communicate, Protect.</li>
+        <li><b>ISO/IEC 27701</b> — privacy extension to ISO 27001 (PIMS).</li>
+        <li><b>APEC Privacy Framework / CBPR</b> — Asia-Pacific cross-border rules.</li>
+        <li><b>AI governance</b> (newer exam content) — AI/ML systems need privacy oversight too: training-data provenance, automated decision-making rights (GDPR Art 22), bias and transparency risks.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="tab-trophies" class="tab">
+    <div class="badges" id="badge-grid"></div>
+  </div>
+
+  <div id="tab-howto" class="tab">
+    <div class="howto">
+      <h3>🎯 The mission</h3>
+      <p>22 weekday quests on the weekdays leading up to your exam — set your exam date at the top of the page and the whole schedule recalculates. Each quest ≈ 45–60 minutes. Complete them all and you walk into the exam having covered all 10 chapters, drilled every framework, and passed 3 boss battles plus a full mock exam.</p>
+      <h3>🕐 The daily loop (60 min)</h3>
+      <ul>
+        <li><b>40 min</b> — read the chapter sections listed in the quest.</li>
+        <li><b>15 min</b> — answer the quest's recall prompts <i>from memory, out loud or on paper</i>. Then check the book.</li>
+        <li><b>5 min</b> — check the quest off. Collect XP. Feel powerful.</li>
+      </ul>
+      <h3>⚔️ Boss battles</h3>
+      <p>Fridays end with a boss: an 8-question quiz in the Boss Battles tab. Score 75%+ to slay it and earn 250 XP. Fail? Review your wrong answers and re-challenge — bosses respawn.</p>
+      <h3>🔥 Streaks &amp; pace</h3>
+      <p>The streak counts consecutive study days (weekends don't break it). The pace meter compares quests done vs. where the calendar says you should be. If you miss a day, don't double up reading — just do the next quest and push the schedule one day; weekends give you buffer before exam day.</p>
+      <h3>📚 What you'll need</h3>
+      <ul>
+        <li>Your textbook (the EPUB in this folder) — quest cards reference its sections.</li>
+        <li>One official IAPP practice exam (or equivalent) for Week 5, Day 18. Worth buying — it's your single best predictor.</li>
+      </ul>
+      <h3>💾 Saving</h3>
+      <p>Progress saves automatically in this browser. Don't clear browser data, and open the file from the same location each time.</p>
+    </div>
+  </div>
+
+  <div class="resetline"><button onclick="hardReset()">Reset all progress</button></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_EXAM = "2026-07-11";
+function examDate(){
+  const s = (S && S.examDate) || DEFAULT_EXAM;
+  const [y,m,d] = s.split("-").map(Number);
+  return new Date(y, m-1, d);
+}
+function setExamDate(v){
+  if(!v) return;
+  S.examDate = v; save(); renderAll();
+  toast("🎯 Exam date set — schedule recalculated!");
+}
+// the 22 study days = the 22 weekdays immediately before exam day
+function scheduleDates(){
+  const dates = []; const c = new Date(examDate());
+  c.setDate(c.getDate()-1);
+  while(dates.length < 22){
+    if(c.getDay() !== 0 && c.getDay() !== 6) dates.push(new Date(c));
+    c.setDate(c.getDate()-1);
+  }
+  return dates.reverse();
+}
+function fmtDay(d){ return d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}); }
+const TOTAL_XP = 3025;
+const LEVELS = [
+  {xp:0, name:"Privacy Intern"},
+  {xp:600, name:"Privacy Analyst"},
+  {xp:1400, name:"Privacy Program Manager"},
+  {xp:2200, name:"Data Protection Officer"},
+  {xp:3000, name:"CPO — Exam Ready 👑"}
+];
+
+const QUESTS = [
+ // WEEK 1
+ {id:"q1", week:1, day:"Thu Jun 11", title:"Ch 1 — Intro to Privacy Program Management", xp:100,
+  learn:["Responsibilities of a privacy program manager","Accountability: demonstrate, don't just claim","Why privacy goes beyond law & compliance (trust, ethics, brand)","The business case for a privacy program","How privacy touches HR, marketing, IT, legal"],
+  recall:["Name 4 responsibilities of a privacy program manager.","What does 'accountability' require beyond compliance?","Give 3 business reasons (not legal ones) for a privacy program."]},
+ {id:"q2", week:1, day:"Fri Jun 12", title:"Ch 2 (part 1) — Vision, Scope, Strategy", xp:100,
+  learn:["Vision & mission statements: what each does","Defining program scope (jurisdictions, data types, business lines)","Developing privacy strategy aligned to business goals","Intro to frameworks: principles vs laws vs models"],
+  recall:["What comes first: framework, strategy, or vision? Order them.","What 3 factors define a program's scope?","Difference between a privacy vision and mission statement?"]},
+ // WEEK 2
+ {id:"q3", week:2, day:"Mon Jun 15", title:"Ch 2 (part 2) — Frameworks, Team & Org Models", xp:100,
+  learn:["FIPs, OECD, GAPP — recognize and distinguish","AICPA/CICA Privacy Maturity Model: 5 stages in order","GRC tools and what they do","Centralized vs decentralized vs hybrid org models (pros/cons!)","DPO role and reporting structure"],
+  recall:["Recite the 5 maturity stages in order.","When would a hybrid model beat a centralized one?","Under GDPR, to whom should a DPO report?"]},
+ {id:"q4", week:2, day:"Tue Jun 16", title:"Ch 3 (part 1) — Global Privacy Laws", xp:100,
+  learn:["GDPR essentials: scope, roles (controller/processor), lawful bases","US landscape: sectoral laws + state laws (CCPA/CPRA)","Other regimes to recognize: PIPEDA, LGPD, APPI, PIPL","Self-regulation: codes of conduct, PCI DSS, trust marks"],
+  recall:["Controller vs processor — define both with an example.","How does the US approach differ structurally from the EU's?","Name 2 self-regulatory regimes and who enforces them."]},
+ {id:"q5", week:2, day:"Wed Jun 17", title:"Ch 3 (part 2) — Transfers, Penalties, Regulators", xp:100,
+  learn:["Cross-border transfer mechanisms: adequacy, SCCs, BCRs, derogations","GDPR fine tiers (4%/€20M vs 2%/€10M)","Oversight: DPAs, EDPB, FTC enforcement powers","How to monitor changing laws (and third-party resources like IAPP)"],
+  recall:["A multinational wants one internal transfer mechanism — which tool?","Which fine tier do breach-notification failures fall under?","What's the FTC's main legal hook for privacy enforcement?"]},
+ {id:"q6", week:2, day:"Thu Jun 18", title:"Ch 4 — ASSESS: Data Assessments", xp:100,
+  learn:["Data governance & data inventories / data maps","ROPA under GDPR Art 30 — what it must contain","PIA vs DPIA (Art 35): when each is required","Gap analysis against your chosen framework","Vendor assessments & M&A privacy checkpoints"],
+  recall:["What triggers a mandatory DPIA under GDPR?","List 4 things a ROPA must record.","Name 3 privacy checkpoints during an acquisition."]},
+ {id:"q7", week:2, day:"Fri Jun 19", title:"⚔️ BOSS: The Governance Gauntlet (Ch 1–4)", xp:250, boss:"b1"},
+ // WEEK 3
+ {id:"q8", week:3, day:"Mon Jun 22", title:"Ch 5 — PROTECT: Privacy by Design & InfoSec", xp:100,
+  learn:["The 7 PbD principles (memorize!)","DPbD&D — GDPR Art 25, design AND default","CIA triad; how privacy and security overlap & differ","Technical controls: encryption, access control, minimization"],
+  recall:["Recite the 7 PbD principles.","Privacy vs security: one protects ___, the other protects ___?","What does 'by default' add beyond 'by design'?"]},
+ {id:"q9", week:3, day:"Tue Jun 23", title:"Ch 6 — PROTECT: Policies", xp:100,
+  learn:["Privacy policy (internal) vs privacy notice (external)","Policy components & how to communicate them internally","Designing effective employee policies","Procurement & vendor contract clauses","Data retention and destruction policies"],
+  recall:["Policy vs notice — who is the audience of each?","Name 4 privacy clauses you'd demand in a vendor contract.","What principle governs how long you keep data?"]},
+ {id:"q10", week:3, day:"Wed Jun 24", title:"Ch 7 — SUSTAIN: Metrics, Monitoring, Audits", xp:100,
+  learn:["Metric life cycle — audience first!","Primary/secondary/tertiary audiences","Forms of monitoring (compliance, environment, technology)","Audit types: first-, second-, third-party; audit life cycle"],
+  recall:["What is the FIRST step in defining a metric?","Who performs a second-party audit, and on whom?","Give 3 example privacy metrics a board would care about."]},
+ {id:"q11", week:3, day:"Thu Jun 25", title:"Ch 8 — SUSTAIN: Training & Awareness", xp:100,
+  learn:["Training vs awareness — the exam loves this distinction","Identifying audiences; role-based training","Methods: CBT, workshops, posters, phishing sims","Leveraging incidents as teaching moments; measuring effectiveness"],
+  recall:["Training vs awareness — define both in one sentence each.","Which roles need specialized (not general) privacy training?","How would you measure whether training worked?"]},
+ {id:"q12", week:3, day:"Fri Jun 26", title:"⚔️ BOSS: The Lifecycle Defender (Ch 5–8)", xp:250, boss:"b2"},
+ // WEEK 4
+ {id:"q13", week:4, day:"Mon Jun 29", title:"Ch 9 — RESPOND: Data Subject Rights", xp:100,
+  learn:["Notices, choice & consent; opt-in vs opt-out","Children's consent: COPPA (<13), GDPR (16, can lower to 13)","EU/UK rights: access, rectification, erasure, portability, objection, restriction","US rights under state laws; handling DSARs and complaints"],
+  recall:["List 6 GDPR data subject rights.","A DSAR arrives — what are the first 3 steps?","When can an org refuse an erasure request?"]},
+ {id:"q14", week:4, day:"Tue Jun 30", title:"Ch 10 — RESPOND: Incident & Breach Response", xp:100,
+  learn:["Incident vs breach terminology","IR plan: roles by function (legal, IT, HR, comms, vendors)","Incident handling phases; BCP integration","Notification: GDPR 72h to DPA, high-risk → individuals; US state laws","Recovering from and benefiting from a breach"],
+  recall:["Walk through the incident response phases in order.","Who leads investigation and why (hint: privilege)?","GDPR: who must be notified, and when, after a breach?"]},
+ {id:"q15", week:4, day:"Wed Jul 1", title:"📜 Frameworks Codex Drill", xp:125,
+  learn:["Open the Frameworks Codex tab","Recreate each framework from memory on paper: lifecycle, PbD 7, maturity 5, magic numbers, confused pairs","Check, fix, repeat the ones you missed"],
+  recall:["Write the full Privacy Operational Life Cycle with 3 activities per phase — no peeking.","All magic numbers from memory.","Explain every 'confused pair' to an imaginary coworker."]},
+ {id:"q16", week:4, day:"Thu Jul 2", title:"🔁 Spaced Review: Ch 1–4", xp:100,
+  learn:["Re-answer all recall prompts from quests 1–6 from memory","Skim only the sections where you blanked","Review your Ch 1–3 Feynman guides in this folder"],
+  recall:["Which Ch 1–4 topic is still fuzzy? Re-read just that section.","Re-explain org models and transfer mechanisms out loud.","Re-list what a ROPA contains."]},
+ {id:"q17", week:4, day:"Fri Jul 3", title:"⚔️ BOSS: The Respond Raid (Ch 9–10 + lifecycle)", xp:250, boss:"b3"},
+ // WEEK 5
+ {id:"q18", week:5, day:"Mon Jul 6", title:"🎓 Full Practice Exam", xp:300,
+  learn:["Take a full timed practice exam (IAPP official if possible: 90 questions, 2.5 hrs)","Simulate real conditions: no notes, no breaks","Log every wrong answer and WHY it was wrong"],
+  recall:["Score yourself. 75%+ → on track. Below → your wrong answers ARE the plan for the next 2 days.","Sort misses by chapter — which 2 chapters produced the most?"]},
+ {id:"q19", week:5, day:"Tue Jul 7", title:"🔧 Weak-Domain Remediation I", xp:150,
+  learn:["Take your #1 weakest chapter from the mock","Re-read it fully; redo its quest recall prompts","Write a half-page summary from memory"],
+  recall:["Re-answer every mock question you missed from this chapter — can you explain why each right answer is right?"]},
+ {id:"q20", week:5, day:"Wed Jul 8", title:"🔧 Weak-Domain Remediation II", xp:150,
+  learn:["Same treatment for your #2 weakest chapter","Re-challenge any boss you scored lowest on"],
+  recall:["Re-answer remaining missed mock questions.","Re-fight your weakest boss — beat your old score."]},
+ {id:"q21", week:5, day:"Thu Jul 9", title:"⚡ Final Drill: Numbers & Frameworks", xp:150,
+  learn:["Codex drill again: everything from memory","Drill magic numbers + confused pairs until instant","Re-do all 3 bosses back-to-back — aim for 100%"],
+  recall:["3 bosses, 24 questions, how many perfect?","Any framework you still can't recite cold? That's tonight's only homework."]},
+ {id:"q22", week:5, day:"Fri Jul 10", title:"🧘 Eve of Battle: Light Review & Rest", xp:100,
+  learn:["30 minutes MAX: skim the Codex once","Prep logistics: ID, exam rules, location/check-in time","Stop early. Sleep. Cramming tonight costs more than it earns."],
+  recall:["Visualize: lifecycle, 7 principles, 5 stages, 72 hours. Done. Go rest."]}
+];
+
+const WEEK_META = {
+ 1:{t:"Week 1 — Establish the Program", s:"Foundations: what a privacy program is and who runs it (Ch 1–2)"},
+ 2:{t:"Week 2 — Govern & Assess", s:"Frameworks, laws, transfers, and the Assess phase (Ch 2–4) + first boss"},
+ 3:{t:"Week 3 — Protect & Sustain", s:"PbD, policies, metrics, training (Ch 5–8) + second boss"},
+ 4:{t:"Week 4 — Respond & Consolidate", s:"DSRs, breaches, frameworks drill, spaced review (Ch 9–10) + third boss"},
+ 5:{t:"Week 5 — Exam Gauntlet", s:"Mock exam, targeted repair, final drills, rest"}
+};
+
+const BOSSES = [
+ {id:"b1", questId:"q7", name:"⚔️ The Governance Gauntlet", desc:"Chapters 1–4 · 8 questions · 75% to slay", qs:[
+  {q:"Your company wants every privacy decision made by one central team that sets and enforces policy for all business units. Which model is this?",
+   o:["Hybrid","Decentralized","Centralized","Federated"], a:2},
+  {q:"Under GDPR Article 30, controllers must maintain:",
+   o:["A data protection impact assessment for all processing","Records of processing activities (ROPA)","An annual third-party audit report","Binding corporate rules"], a:1},
+  {q:"Which should come FIRST when building a privacy program?",
+   o:["Buying a GRC tool","Hiring a DPO","Defining vision, mission, and scope","Running a DPIA"], a:2},
+  {q:"A DPIA is mandatory under GDPR when processing is:",
+   o:["Performed by any processor","Likely to result in high risk to individuals' rights and freedoms","Done with employee data","Outsourced to a vendor"], a:1},
+  {q:"Order the AICPA/CICA Privacy Maturity Model stages:",
+   o:["Defined → Ad hoc → Managed → Repeatable → Optimized","Ad hoc → Repeatable → Defined → Managed → Optimized","Ad hoc → Defined → Repeatable → Optimized → Managed","Repeatable → Ad hoc → Defined → Managed → Optimized"], a:1},
+  {q:"A multinational wants ONE internal mechanism approved by regulators to move data among its own global entities. Best fit:",
+   o:["Standard contractual clauses","Adequacy decision","Derogations","Binding corporate rules"], a:3},
+  {q:"Privacy program SCOPE is primarily defined by:",
+   o:["The size of the privacy budget","Applicable laws plus the types and locations of personal data processed","The CEO's risk appetite alone","The number of employees"], a:1},
+  {q:"During an acquisition, the most important early privacy step is:",
+   o:["Merging the two privacy notices","Due diligence on the target's data practices and liabilities before closing","Re-training all staff","Deleting legacy data"], a:1}
+ ]},
+ {id:"b2", questId:"q12", name:"⚔️ The Lifecycle Defender", desc:"Chapters 5–8 · 8 questions · 75% to slay", qs:[
+  {q:"Which Privacy by Design principle means individuals get maximum privacy protection without taking any action?",
+   o:["Privacy embedded into design","Privacy as the default setting","Visibility and transparency","Positive-sum, not zero-sum"], a:1},
+  {q:"A privacy POLICY differs from a privacy NOTICE because the policy is:",
+   o:["Shorter","An internal document directing how employees handle personal data","Required only under GDPR","Written by marketing"], a:1},
+  {q:"The CIA triad stands for:",
+   o:["Compliance, Integrity, Accountability","Confidentiality, Integrity, Availability","Consent, Information, Access","Control, Inventory, Audit"], a:1},
+  {q:"A sound data retention policy says data is kept:",
+   o:["Seven years, always","Forever, in encrypted form","Only as long as needed for its purpose or as law requires","Until storage costs become significant"], a:2},
+  {q:"The FIRST step of the metric life cycle is to:",
+   o:["Choose a dashboard tool","Identify the intended audience","Collect baseline data","Define collection points"], a:1},
+  {q:"An independent external firm audits your privacy program. This is a:",
+   o:["First-party audit","Second-party audit","Third-party audit","Self-assessment"], a:2},
+  {q:"Training vs awareness: which statement is correct?",
+   o:["They are interchangeable terms","Training builds role-specific knowledge/skills; awareness keeps privacy generally front-of-mind","Awareness is only for executives","Training is informal; awareness is formal"], a:1},
+  {q:"GDPR Article 25 requires:",
+   o:["Breach notification within 72 hours","Data protection by design and by default","Appointment of a DPO","Records of processing"], a:1}
+ ]},
+ {id:"b3", questId:"q17", name:"⚔️ The Respond Raid", desc:"Chapters 9–10 + full lifecycle · 8 questions · 75% to slay", qs:[
+  {q:"Under GDPR Art 33, a controller must notify the supervisory authority of a notifiable breach:",
+   o:["Within 30 days","Within 72 hours of becoming aware, where feasible","Within 7 business days","Only if data subjects complain"], a:1},
+  {q:"Data subjects must be notified of a breach when it:",
+   o:["Involves any personal data at all","Is likely to result in a high risk to their rights and freedoms","Affects more than 500 people","Was caused by a vendor"], a:1},
+  {q:"Every breach is an incident, but an incident is only a 'breach' when:",
+   o:["IT says so","Data was encrypted","It meets a legal definition that triggers obligations","More than one record is affected"], a:2},
+  {q:"COPPA requires verifiable parental consent for collecting data from children under:",
+   o:["16","18","13","21"], a:2},
+  {q:"GDPR data portability entitles a person to receive their data:",
+   o:["On paper, notarized","In a structured, commonly used, machine-readable format","Only via their lawyer","Within 24 hours"], a:1},
+  {q:"You discover a likely breach. Per the IR plan, the FIRST priority is:",
+   o:["Issue a press release","Contain the incident and escalate to the response team","Notify all customers immediately","Delete the affected systems' logs"], a:1},
+  {q:"GDPR-style consent must be:",
+   o:["Opt-out with a clear privacy notice","Implied from continued use","A freely given, specific, informed, unambiguous opt-in","Renewed weekly"], a:2},
+  {q:"Legal counsel often directs the breach investigation primarily to:",
+   o:["Reduce IT workload","Preserve legal privilege over the investigation","Speed up PR messaging","Avoid hiring forensics firms"], a:1}
+ ]}
+];
+
+const BADGES = [
+ {id:"first", ico:"🌱", nm:"First Steps", ds:"Complete your first quest"},
+ {id:"w2", ico:"🛡️", nm:"Foundations Laid", ds:"Finish all Week 1–2 quests"},
+ {id:"slayer", ico:"⚔️", nm:"Boss Slayer", ds:"Slay your first boss"},
+ {id:"allboss", ico:"🐉", nm:"Dragon's Bane", ds:"Slay all three bosses"},
+ {id:"sage", ico:"📜", nm:"Framework Sage", ds:"Complete the Codex Drill"},
+ {id:"mock", ico:"🎓", nm:"Mock Champion", ds:"Complete the full practice exam"},
+ {id:"streak5", ico:"🔥", nm:"On Fire", ds:"Reach a 5-day streak"},
+ {id:"perfect", ico:"👑", nm:"Perfect Attendance", ds:"Complete all 22 quests"}
+];
+
+// ---------- state ----------
+let S = load();
+function load(){
+  try{ const raw = localStorage.getItem("cipmQuest"); if(raw) return JSON.parse(raw); }catch(e){}
+  return {done:{}, bosses:{}, badges:{}, streak:0, lastDay:null};
+}
+function save(){ try{ localStorage.setItem("cipmQuest", JSON.stringify(S)); }catch(e){} }
+
+// ---------- helpers ----------
+function xpEarned(){
+  let xp = 0;
+  QUESTS.forEach(q=>{ if(S.done[q.id]) xp += q.xp; });
+  return xp;
+}
+function levelFor(xp){
+  let lv = LEVELS[0];
+  LEVELS.forEach(l=>{ if(xp >= l.xp) lv = l; });
+  return lv;
+}
+function daysBetween(a,b){ return Math.round((b-a)/(1000*60*60*24)); }
+function todayKey(){ const d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+function bumpStreak(){
+  const t = new Date(); const tk = todayKey();
+  if(S.lastDay === tk) return;
+  if(S.lastDay){
+    const [y,m,d] = S.lastDay.split("-").map(Number);
+    const last = new Date(y, m-1, d);
+    let gap = daysBetween(last, new Date(t.getFullYear(),t.getMonth(),t.getDate()));
+    // weekends don't break the chain: Mon after Fri = gap 3
+    const ok = gap === 1 || (gap <= 3 && t.getDay() === 1) || (gap === 2 && t.getDay() === 0);
+    S.streak = ok ? S.streak + 1 : 1;
+  } else S.streak = 1;
+  S.lastDay = tk;
+  if(S.streak >= 5) award("streak5");
+}
+function award(id){
+  if(S.badges[id]) return;
+  S.badges[id] = true;
+  const b = BADGES.find(x=>x.id===id);
+  if(b) toast(b.ico + " Badge earned: " + b.nm + "!");
+}
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.style.display = "block";
+  clearTimeout(t._h); t._h = setTimeout(()=>t.style.display="none", 3200);
+}
+function checkAutoBadges(){
+  if(Object.keys(S.done).length >= 1) award("first");
+  const w12 = QUESTS.filter(q=>q.week<=2);
+  if(w12.every(q=>S.done[q.id])) award("w2");
+  const slain = BOSSES.filter(b=>S.bosses[b.id] && S.bosses[b.id].passed).length;
+  if(slain >= 1) award("slayer");
+  if(slain >= 3) award("allboss");
+  if(S.done["q15"]) award("sage");
+  if(S.done["q18"]) award("mock");
+  if(QUESTS.every(q=>S.done[q.id])) award("perfect");
+}
+
+// ---------- render ----------
+function renderHUD(){
+  const xp = xpEarned();
+  const lv = levelFor(xp);
+  const nDone = QUESTS.filter(q=>S.done[q.id]).length;
+  const slain = BOSSES.filter(b=>S.bosses[b.id] && S.bosses[b.id].passed).length;
+  const now = new Date();
+  const days = Math.max(0, daysBetween(new Date(now.getFullYear(),now.getMonth(),now.getDate()), examDate()));
+  const di = document.getElementById("exam-date-input");
+  if(di) di.value = S.examDate || DEFAULT_EXAM;
+  document.getElementById("st-days").textContent = days;
+  document.getElementById("st-quests").textContent = nDone + "/22";
+  document.getElementById("st-streak").textContent = "🔥 " + (S.streak||0);
+  document.getElementById("st-bosses").textContent = slain + "/3";
+  document.getElementById("lv-name").textContent = lv.name;
+  document.getElementById("xp-text").textContent = xp + " / " + TOTAL_XP + " XP";
+  document.getElementById("xp-fill").style.width = Math.min(100, xp/TOTAL_XP*100) + "%";
+  // pace: expected quests = scheduled study days that have already passed
+  const today = new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const expected = scheduleDates().filter(d=>d<=today).length;
+  const diff = nDone - expected;
+  const p = document.getElementById("pace");
+  if(diff >= 0) p.innerHTML = "Pace: <b class='ok'>ON TRACK</b> — schedule expects " + expected + " quest(s) done by today; you have " + nDone + ".";
+  else p.innerHTML = "Pace: <b class='behind'>" + Math.abs(diff) + " behind</b> — schedule expects " + expected + " by today. Just do the next quest; don't double up reading.";
+}
+
+function renderBoard(){
+  const root = document.getElementById("tab-board");
+  root.innerHTML = "";
+  const sched = scheduleDates();
+  for(let w=1; w<=5; w++){
+    const div = document.createElement("div"); div.className="week";
+    div.innerHTML = "<h2>"+WEEK_META[w].t+"</h2><div class='wsub'>"+WEEK_META[w].s+"</div>";
+    QUESTS.filter(q=>q.week===w).forEach(q=>{
+      const card = document.createElement("div");
+      card.className = "quest" + (S.done[q.id]?" done":"") + (q.boss?" boss-card":"");
+      let body = "";
+      if(q.boss){
+        body = "<h4>How to fight</h4><ul><li>Go to the <b>⚔️ Boss Battles</b> tab and take the "+q.title.replace("⚔️ BOSS: ","")+" quiz.</li><li>Score 75%+ and this quest completes automatically.</li><li>Before fighting: 15 min reviewing this week's recall prompts.</li></ul>";
+      } else {
+        body = "<h4>What to learn</h4><ul>" + q.learn.map(x=>"<li>"+x+"</li>").join("") + "</ul>" +
+               "<h4>Active recall — answer from memory, then check</h4><ul class='recall'>" + q.recall.map(x=>"<li><span>"+x+"</span></li>").join("") + "</ul>" +
+               (S.done[q.id] ? "" : "<button class='btn' onclick=\"completeQuest('"+q.id+"');event.stopPropagation();\">Complete quest (+"+q.xp+" XP)</button>");
+      }
+      card.innerHTML =
+        "<div class='qhead' onclick='this.parentElement.classList.toggle(\"open\")'>" +
+          "<div class='qcheck'>"+(S.done[q.id]?"✓":"")+"</div>" +
+          "<div class='qtitle'><div class='t'>"+q.title+"</div><div class='d'>"+fmtDay(sched[QUESTS.indexOf(q)])+"</div></div>" +
+          "<div class='xp-chip'>"+q.xp+" XP</div>" +
+        "</div><div class='qbody'>"+body+"</div>";
+      div.appendChild(card);
+    });
+    root.appendChild(div);
+  }
+}
+
+function completeQuest(id){
+  if(S.done[id]) return;
+  S.done[id] = true;
+  bumpStreak();
+  const q = QUESTS.find(x=>x.id===id);
+  toast("✅ +"+q.xp+" XP — quest complete!");
+  checkAutoBadges(); save(); renderAll();
+}
+
+function renderBosses(){
+  const root = document.getElementById("tab-bosses");
+  root.innerHTML = "";
+  BOSSES.forEach(b=>{
+    const st = S.bosses[b.id];
+    const div = document.createElement("div"); div.className="boss";
+    let inner = "<h3>"+b.name+(st&&st.passed?" — SLAIN ✅":"")+"</h3><div class='bsub'>"+b.desc+(st?" · Best score: "+st.best+"/8":"")+"</div>";
+    b.qs.forEach((item,i)=>{
+      inner += "<div class='qz' id='"+b.id+"-qz-"+i+"'><p>"+(i+1)+". "+item.q+"</p>";
+      item.o.forEach((opt,j)=>{
+        inner += "<label data-j='"+j+"'><input type='radio' name='"+b.id+"-"+i+"' value='"+j+"'>"+opt+"</label>";
+      });
+      inner += "</div>";
+    });
+    inner += "<button class='btn gold' onclick=\"gradeBoss('"+b.id+"')\">"+(st&&st.passed?"Re-challenge":"Attack!")+"</button><div class='boss-result' id='"+b.id+"-result'></div>";
+    div.innerHTML = inner;
+    root.appendChild(div);
+  });
+}
+
+function gradeBoss(bid){
+  const b = BOSSES.find(x=>x.id===bid);
+  let score = 0; let answered = 0;
+  b.qs.forEach((item,i)=>{
+    const sel = document.querySelector("input[name='"+bid+"-"+i+"']:checked");
+    const qz = document.getElementById(bid+"-qz-"+i);
+    qz.classList.add("graded");
+    qz.querySelectorAll("label").forEach(l=>l.classList.remove("correct","wrong"));
+    if(sel){
+      answered++;
+      const j = Number(sel.value);
+      if(j === item.a){ score++; }
+      else qz.querySelector("label[data-j='"+j+"']").classList.add("wrong");
+    }
+    qz.querySelector("label[data-j='"+item.a+"']").classList.add("correct");
+  });
+  if(answered < b.qs.length){ toast("Answer all "+b.qs.length+" questions first!"); return; }
+  const passed = score >= 6;
+  const prev = S.bosses[bid] || {best:0, passed:false};
+  S.bosses[bid] = {best: Math.max(prev.best, score), passed: prev.passed || passed};
+  const res = document.getElementById(bid+"-result");
+  if(passed){
+    res.className = "boss-result pass";
+    res.textContent = "🏆 " + score + "/8 — BOSS SLAIN!";
+    if(!S.done[b.questId]){ S.done[b.questId] = true; bumpStreak(); toast("⚔️ Boss slain! +250 XP"); }
+  } else {
+    res.className = "boss-result fail";
+    res.textContent = "💀 " + score + "/8 — The boss survives. Review the green answers, then re-challenge.";
+  }
+  checkAutoBadges(); save(); renderHUD(); renderBoard(); renderBadges();
+}
+
+function renderBadges(){
+  const root = document.getElementById("badge-grid");
+  root.innerHTML = "";
+  BADGES.forEach(b=>{
+    const d = document.createElement("div");
+    d.className = "badge" + (S.badges[b.id]?" earned":"");
+    d.innerHTML = "<div class='ico'>"+b.ico+"</div><div class='nm'>"+b.nm+"</div><div class='ds'>"+b.ds+"</div>";
+    root.appendChild(d);
+  });
+}
+
+function renderAll(){ renderHUD(); renderBoard(); renderBosses(); renderBadges(); }
+
+function hardReset(){
+  if(confirm("Wipe ALL progress and start the campaign over?")){
+    S = {done:{}, bosses:{}, badges:{}, streak:0, lastDay:null};
+    save(); renderAll();
+  }
+}
+
+// tabs
+document.querySelectorAll("nav button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-"+btn.dataset.tab).classList.add("active");
+  });
+});
+
+renderAll();
+</script>
+</body>
+</html>
