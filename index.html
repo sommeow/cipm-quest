@@ -125,12 +125,47 @@
   .resetline{text-align:center;margin-top:32px}
   .resetline button{background:none;border:1px solid var(--border);color:var(--ink-soft);padding:6px 16px;border-radius:99px;cursor:pointer;font-size:.78rem;font-family:'Nunito',sans-serif}
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fdf9f0;padding:12px 24px;border-radius:99px;font-weight:700;display:none;z-index:99;box-shadow:0 10px 32px rgba(47,68,86,.35)}
+  .nightbtn{position:fixed;top:14px;right:14px;z-index:50;width:44px;height:44px;border-radius:50%;background:var(--panel);border:1px solid var(--border);font-size:1.25rem;cursor:pointer;box-shadow:var(--shadow);transition:transform .2s}
+  .nightbtn:hover{transform:rotate(20deg) scale(1.08)}
+  .petals .moon{display:none}
+
+  /* ── 🌌 STARRY NIGHT MODE ── */
+  body.night{
+    --paper:#101a3d; --ink:#e9e4cf; --ink-soft:#9aa5c9;
+    --panel:rgba(20,28,64,.78); --panel2:rgba(30,40,86,.94);
+    --border:rgba(232,197,74,.28);
+    --violet:#8fb6e8; --rose:#f0d06a; --gold:#e8c54a; --teal:#6db1c9;
+    --sky:#7fb4d9; --green:#7fcf9b; --red:#e88a7a;
+    --shadow:0 10px 30px rgba(0,0,12,.5);
+    background:
+      radial-gradient(ellipse 50% 28% at 84% 7%, rgba(240,214,110,.45), transparent 60%),
+      radial-gradient(ellipse 42% 24% at 18% 16%, rgba(125,175,215,.32), transparent 70%),
+      radial-gradient(ellipse 52% 30% at 52% 34%, rgba(95,150,195,.26), transparent 70%),
+      radial-gradient(ellipse 40% 32% at 6% 85%, rgba(35,75,60,.4), transparent 70%),
+      linear-gradient(180deg, #2e4180 0%, #1b2a5e 45%, #121a40 75%, #0c1129 100%);
+    background-attachment:fixed;
+  }
+  body.night .petals span:nth-child(-n+3){opacity:.1;filter:grayscale(1) brightness(.6)}
+  body.night .petals span:nth-child(n+4){color:#f0d06a;text-shadow:0 0 10px rgba(240,208,106,.95),0 0 22px rgba(240,208,106,.5)}
+  body.night .petals .moon{display:block;left:auto;right:5%;top:5%;font-size:2.2rem;animation:twinkle 9s ease-in-out infinite;opacity:.9;text-shadow:0 0 24px rgba(240,214,110,.8)}
+  body.night .quest.done{background:rgba(28,52,44,.6)}
+  body.night .quest.boss-card{background:linear-gradient(135deg,rgba(46,52,32,.85),rgba(34,42,80,.85))}
+  body.night .boss{background:linear-gradient(135deg,rgba(46,52,32,.9),rgba(34,42,80,.9))}
+  body.night .badge.earned{background:linear-gradient(135deg,rgba(46,52,32,.9),rgba(38,46,88,.9))}
+  body.night .boss h3,body.night .badge .nm{color:#f0d06a}
+  body.night .xp-chip{background:rgba(232,197,74,.12);border-color:rgba(232,197,74,.4);color:#f0d06a}
+  body.night .qcheck{background:rgba(12,17,41,.8)}
+  body.night .bar{background:rgba(232,197,74,.12)}
+  body.night .btn,body.night nav button.active{color:#0c1129}
+  body.night .toast{background:#f0d06a;color:#0c1129}
+  body.night .sub input{background:rgba(12,17,41,.6)}
 </style>
 </head>
 <body>
 <div class="petals" aria-hidden="true">
-  <span>☁️</span><span>☁️</span><span>☁️</span><span>✦</span><span>✦</span><span>✦</span>
+  <span>☁️</span><span>☁️</span><span>☁️</span><span>✦</span><span>✦</span><span>✦</span><span class="moon">🌙</span>
 </div>
+<button class="nightbtn" id="night-btn" onclick="toggleNight()" title="Toggle night mode">🌙</button>
 <div class="wrap">
   <header>
     <h1>✦ CIPM Quest ✦</h1>
@@ -696,7 +731,16 @@ function renderBadges(){
   });
 }
 
-function renderAll(){ renderHUD(); renderBoard(); renderBosses(); renderBadges(); }
+function applyNight(){
+  document.body.classList.toggle("night", !!S.night);
+  const b = document.getElementById("night-btn");
+  if(b) b.textContent = S.night ? "☀️" : "🌙";
+}
+function toggleNight(){
+  S.night = !S.night; save(); applyNight();
+  toast(S.night ? "🌌 The starry night descends…" : "🌾 Morning in the wheat field");
+}
+function renderAll(){ applyNight(); renderHUD(); renderBoard(); renderBosses(); renderBadges(); }
 
 function hardReset(){
   if(confirm("Wipe ALL progress and start the campaign over?")){
